@@ -1,6 +1,0 @@
-DOWN: BlockFace.DOWN
-UP: BlockFace.UP
-NORTH: BlockFace.NORTH
-SOUTH: BlockFace.SOUTH
-WEST: BlockFace.WEST
-EAST: BlockFace.EAST

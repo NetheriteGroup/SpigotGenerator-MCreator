@@ -1,1 +1,0 @@
-(${input$entity}.getFireTicks() > 0)

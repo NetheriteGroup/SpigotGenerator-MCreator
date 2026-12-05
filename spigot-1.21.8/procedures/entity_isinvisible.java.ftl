@@ -1,1 +1,0 @@
-${input$entity} instanceof LivingEntity _entity && _entity.isInvisible())

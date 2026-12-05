@@ -1,0 +1,1 @@
+/*@int*/(${input$entity} instanceof LivingEntity _livEnt && _livEnt.getTargetBlockExact((int) ${input$maxdistance}) != null ? _livEnt.getTargetBlockExact((int) ${input$maxdistance}).getX() : ${input$entity}.getLocation().getBlockX())

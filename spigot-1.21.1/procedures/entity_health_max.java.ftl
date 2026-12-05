@@ -1,0 +1,1 @@
+/*@float*/(${input$entity} instanceof LivingEntity _livEnt && _livEnt.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH) != null ? _livEnt.getAttribute(org.bukkit.attribute.Attribute.GENERIC_MAX_HEALTH).getValue() : -1)

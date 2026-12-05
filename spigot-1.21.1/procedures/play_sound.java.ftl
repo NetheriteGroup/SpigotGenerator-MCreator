@@ -1,0 +1,1 @@
+world.playSound(new Location(world, ${input$x}, ${input$y}, ${input$z}), "${generator.map(field$sound, "sounds")}", (float) ${input$level}, (float) ${input$pitch});

@@ -1,0 +1,120 @@
+plugins {
+	id "java"
+}
+
+base.archivesName = "plugin"
+
+def runDir = layout.projectDirectory.dir("run")
+def pluginsDir = runDir.dir("plugins")
+def serverJar = runDir.file("paper-1.21.1-133.jar")
+def eulaFile = runDir.file("eula.txt")
+def paperDownloadUrl = "https://fill-data.papermc.io/v1/objects/39bd8c00b9e18de91dcabd3cc3dcfa5328685a53b7187a2f63280c22e2d287b9/paper-1.21.1-133.jar"
+
+repositories {
+	mavenCentral()
+	maven {
+		name = "spigot-repo"
+		url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/"
+	}
+	maven {
+		name = "sonatype"
+		url = "https://oss.sonatype.org/content/groups/public/"
+	}
+}
+
+dependencies {
+	compileOnly "org.spigotmc:spigot-api:1.21.1-R0.1-SNAPSHOT"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = "UTF-8"
+	options.release = 21
+}
+
+def java21Launcher = javaToolchains.launcherFor {
+	languageVersion = JavaLanguageVersion.of(21)
+}
+
+tasks.register("prepareDirs") {
+	group = "spigot"
+	doLast {
+		runDir.asFile.mkdirs()
+		pluginsDir.asFile.mkdirs()
+	}
+}
+
+tasks.register("downloadServer") {
+	group = "spigot"
+	dependsOn tasks.named("prepareDirs")
+
+	doLast {
+		def eula = eulaFile.asFile
+		if (!eula.exists() || !eula.text.contains("eula=true")) {
+			eula.text = "eula=true\n"
+		}
+
+		def target = serverJar.asFile
+		if (!target.exists() || target.length() < 1024L * 1024L) {
+			def tmpFile = new File(runDir.asFile, "paper-1.21.1-133.jar.tmp")
+			logger.lifecycle("Downloading Paper 1.21.1 test server from " + paperDownloadUrl + "...")
+			def conn = (java.net.HttpURLConnection) java.net.URI.create(paperDownloadUrl).toURL().openConnection()
+			conn.setInstanceFollowRedirects(true)
+			conn.setConnectTimeout(30000)
+			conn.setReadTimeout(120000)
+			conn.setRequestProperty("User-Agent", "MCreator-Spigot-1.21.1-Generator/1.2.3")
+			try {
+				def status = conn.responseCode
+				if (status != java.net.HttpURLConnection.HTTP_OK) {
+					throw new GradleException("Failed to download Paper 1.21.1 server JAR (HTTP " + status + ") from " + paperDownloadUrl)
+				}
+				conn.inputStream.withCloseable { input ->
+					tmpFile.withOutputStream { output -> output << input }
+				}
+			} catch (Exception e) {
+				if (tmpFile.exists()) {
+					tmpFile.delete()
+				}
+				throw e
+			} finally {
+				conn.disconnect()
+			}
+			java.nio.file.Files.move(
+				tmpFile.toPath(),
+				target.toPath(),
+				java.nio.file.StandardCopyOption.REPLACE_EXISTING
+			)
+		}
+	}
+}
+
+tasks.register("copyPlugin", Copy) {
+	group = "spigot"
+	dependsOn tasks.named("jar")
+	dependsOn tasks.named("prepareDirs")
+
+	from layout.buildDirectory.file("libs/plugin.jar")
+	into pluginsDir
+}
+
+tasks.register("runSpigotServer", Exec) {
+	group = "spigot"
+	dependsOn tasks.named("downloadServer")
+	dependsOn tasks.named("build")
+	dependsOn tasks.named("copyPlugin")
+
+	workingDir = runDir.asFile
+	standardInput = System.in
+	doFirst {
+		def launcher = java21Launcher.get()
+		def javaHomePath = launcher.metadata.installationPath.asFile.absolutePath
+		environment "JAVA_HOME", javaHomePath
+		commandLine launcher.executablePath.asFile.absolutePath, "-Xms512M", "-Xmx2G", "-jar", serverJar.asFile.absolutePath
+	}
+}
+
+//apply from: 'mcreator.gradle'

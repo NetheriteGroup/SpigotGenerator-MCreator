@@ -1,0 +1,1 @@
+(world.getBiome((int) ${input$x}, (int) ${input$y}, (int) ${input$z}) == org.bukkit.block.Biome.valueOf("${generator.map(field$biome, "biomes")?replace("minecraft:", "")?upper_case}"))

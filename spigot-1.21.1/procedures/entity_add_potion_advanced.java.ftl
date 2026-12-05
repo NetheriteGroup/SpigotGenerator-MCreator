@@ -1,0 +1,2 @@
+if (${input$entity} instanceof LivingEntity _entity)
+	_entity.addPotionEffect(new org.bukkit.potion.PotionEffect(${generator.map(field$potion, "effects")}, (int) ${input$duration}, (int) ${input$level}, ${input$ambient}, ${input$particles}));

@@ -1,0 +1,1 @@
+Bukkit.dispatchCommand(Bukkit.getConsoleSender(), (${input$command}).replaceFirst("^/", ""));

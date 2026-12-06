@@ -1,6 +1,6 @@
 <#include "procedures.java.ftl">
 public class ${name}Procedure implements Listener {
-	@EventHandler public void onCropGrowPre(BlockGrowEvent event) {
+	@EventHandler public void onBonemealUsed(BlockFertilizeEvent event) {
 		<#assign dependenciesCode><#compress>
 			<@procedureDependenciesCode dependencies, {
 			"x": "event.getBlock().getLocation().getX()",
@@ -8,7 +8,7 @@ public class ${name}Procedure implements Listener {
 			"z": "event.getBlock().getLocation().getZ()",
 			"world": "event.getBlock().getWorld()",
 			"entity": "event.getPlayer()",
-			"itemstack": "event.getPlayer().getItemInUse()";
+			"itemstack": "(event.getPlayer() != null ? event.getPlayer().getInventory().getItemInMainHand() : new ItemStack(Material.BONE_MEAL))",
 			"blockstate": "event.getBlock().getState()",
 			"event": "event"
 			}/>

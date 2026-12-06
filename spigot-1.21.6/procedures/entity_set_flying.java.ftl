@@ -1,1 +1,2 @@
-${input$entity}.setGravity(${input$condition});
+if (${input$entity} instanceof Player _player)
+	_player.setFlying(${input$condition});

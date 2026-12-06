@@ -1,1 +1,1 @@
-${input$entity} instanceof Player _player ? _player.getHealth() : 0
+(${input$entity} instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1)

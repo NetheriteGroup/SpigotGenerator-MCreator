@@ -1,2 +1,2 @@
 <#include "mcitems.ftl">
-(${mappedMCItemToItemStackCode(input$item, 1)}.getItemMeta().getDisplayName())
+(${mappedMCItemToItemStackCode(input$item, 1)}.hasItemMeta() && ${mappedMCItemToItemStackCode(input$item, 1)}.getItemMeta().hasDisplayName() ? ${mappedMCItemToItemStackCode(input$item, 1)}.getItemMeta().getDisplayName() : ${mappedMCItemToItemStackCode(input$item, 1)}.getType().name())

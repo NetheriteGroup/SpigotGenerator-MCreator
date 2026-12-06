@@ -1,1 +1,1 @@
-/*@int*/(${JavaModName}.server.getOnlinePlayers())
+/*@int*/(${JavaModName}.server.getOnlinePlayers().size())

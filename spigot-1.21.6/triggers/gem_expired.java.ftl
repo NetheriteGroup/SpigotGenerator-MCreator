@@ -1,6 +1,4 @@
 <#include "procedures.java.ftl">
-import org.bukkit.entity.Item;
-
 public class ${name}Procedure implements Listener {
 	@EventHandler public void onItemDespawn(ItemDespawnEvent event) {
 		<#assign dependenciesCode><#compress>

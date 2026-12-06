@@ -18,13 +18,16 @@
 package ${package}.init;
 
 import org.bukkit.plugin.java.JavaPlugin;
+<#list procedures as procedure>
+import ${package}.procedures.${procedure.getModElement().getName()}Procedure;
+</#list>
 
 public class ${JavaModName}Procedures {
 
 	public static void register(JavaPlugin plugin) {
-	    <#list procedures as procedure>
-			plugin.getServer().getPluginManager().registerEvents(new ${procedure.getModElement().getName()}Procedure(), plugin);
-	    </#list>
+		<#list procedures as procedure>
+		plugin.getServer().getPluginManager().registerEvents(new ${procedure.getModElement().getName()}Procedure(), plugin);
+		</#list>
 	}
 }
 <#-- @formatter:on -->

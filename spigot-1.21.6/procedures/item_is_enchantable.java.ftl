@@ -1,2 +1,2 @@
 <#include "mcitems.ftl">
-(${mappedMCItemToItemStackCode(input$item, 1)}.isEnchantable())
+(${mappedMCItemToItemStackCode(input$item, 1)}.getType().getMaxDurability() > 0 || ${mappedMCItemToItemStackCode(input$item, 1)}.getType() == Material.BOOK || ${mappedMCItemToItemStackCode(input$item, 1)}.getType() == Material.ENCHANTED_BOOK)

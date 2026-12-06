@@ -17,14 +17,10 @@
 <#-- @formatter:off -->
 package ${package}.init;
 
-import org.bukkit.enchantments.Enchantment;
-
 public class ${JavaModName}Enchantments {
 
 	public static void register() {
-	    <#list enchantments as enchantment>
-	        Enchantment.registerEnchantment(new ${enchantment.getModElement().getName()}Enchantment());
-	    </#list>
+		// Custom enchantments are data-driven in Minecraft 1.21+ and cannot be registered via Enchantment.registerEnchantment.
 	}
 }
 <#-- @formatter:on -->

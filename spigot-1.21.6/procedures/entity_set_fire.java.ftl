@@ -1,1 +1,1 @@
-${input$entity}.setFireTicks((int)${input$seconds});
+${input$entity}.setFireTicks((int) (${input$seconds} * 20));

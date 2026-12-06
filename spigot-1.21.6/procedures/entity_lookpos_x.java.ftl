@@ -1,3 +1,2 @@
-/*@int*/(${input$entity}.level().clip(new ClipContext(${input$entity}.getEyePosition(1f),${input$entity}.getEyePosition(1f)
-	.add(${input$entity}.getViewVector(1f).scale(${input$maxdistance})), ClipContext.Block.${field$block_mode!"OUTLINE"},
-	ClipContext.Fluid.${field$fluid_mode!"NONE"}, ${input$entity})).getBlockPos().getX())
+<#assign fluidMode = (field$fluid_mode!"NONE")?replace("NONE", "NEVER")?replace("ANY", "ALWAYS")>
+/*@int*/(${input$entity} instanceof LivingEntity _livEnt && _livEnt.rayTraceBlocks(${input$maxdistance}, FluidCollisionMode.${fluidMode}) != null && _livEnt.rayTraceBlocks(${input$maxdistance}, FluidCollisionMode.${fluidMode}).getHitBlock() != null ? _livEnt.rayTraceBlocks(${input$maxdistance}, FluidCollisionMode.${fluidMode}).getHitBlock().getX() : 0)

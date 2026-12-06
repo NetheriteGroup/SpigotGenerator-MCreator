@@ -1,1 +1,1 @@
-((world.getBiome((int)${input$x},(int)${input$y},(int)${input$z})) == Biome.valueOf("${generator.map(field$biome, "biomes")}"))
+(world.getBiome(${opt.toInt(input$x)}, ${opt.toInt(input$y)}, ${opt.toInt(input$z)}).equals(Registry.BIOME.get(NamespacedKey.fromString("${generator.map(field$biome, "biomes")}"))))

@@ -9,81 +9,138 @@ def runDir = layout.projectDirectory.dir("run")
 def pluginsDir = runDir.dir("plugins")
 def buildToolsJar = toolsDir.file("BuildTools.jar")
 def spigotJar = runDir.file("spigot-1.21.6.jar")
+def eulaFile = runDir.file("eula.txt")
+
+def isWindows = System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT).contains("win")
+def bundledJava = new File(System.getProperty("java.home"), "bin/${isWindows ? 'java.exe' : 'java'}")
+def javaExecutable = bundledJava.exists() ? bundledJava.absolutePath : "java"
 
 repositories {
+	mavenLocal()
 	mavenCentral()
 	maven {
 		name = "spigot-repo"
 		url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/"
 	}
-	maven {
-		name = "sonatype"
-		url = "https://oss.sonatype.org/content/groups/public/"
-	}
 }
 
 dependencies {
 	compileOnly "org.spigotmc:spigot-api:1.21.6-R0.1-SNAPSHOT"
+	compileOnly "org.jetbrains:annotations:24.1.0"
 }
 
-
-def javaVersion = JavaVersion.VERSION_21
-
 java {
-	sourceCompatibility = javaVersion
-	targetCompatibility = javaVersion
-	toolchain.languageVersion = JavaLanguageVersion.of(javaVersion.toString())
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
 }
 
 tasks.withType(JavaCompile).configureEach {
-	options.release = javaVersion.toString() as Integer
+	options.release = 21
+	options.encoding = "UTF-8"
 }
 
 tasks.register('prepareDirs') {
-	group 'spigot'
+	group = 'spigot'
 	doLast {
 		toolsDir.asFile.mkdirs()
+		runDir.asFile.mkdirs()
 		pluginsDir.asFile.mkdirs()
 	}
 }
 
 tasks.register('downloadBuildTools') {
-	group 'spigot'
-	dependsOn 'prepareDirs'
+	group = 'spigot'
+	dependsOn tasks.named('prepareDirs')
+	onlyIf { !spigotJar.asFile.exists() && !buildToolsJar.asFile.exists() }
 
 	doLast {
-		if (!buildToolsJar.asFile.exists()) {
-			new URL("https://hub.spigotmc.org/jenkins/job/BuildTools/lastStableBuild/artifact/target/BuildTools.jar").withInputStream { i ->
-				buildToolsJar.asFile.withOutputStream { it << i }
+		def tempFile = new File(toolsDir.asFile, "BuildTools.jar.tmp")
+		def url = URI.create("https://hub.spigotmc.org/jenkins/job/BuildTools/lastStableBuild/artifact/target/BuildTools.jar").toURL()
+		url.withInputStream { input ->
+			tempFile.withOutputStream { output ->
+				output << input
 			}
+		}
+		if (!tempFile.renameTo(buildToolsJar.asFile)) {
+			buildToolsJar.asFile.bytes = tempFile.bytes
+			tempFile.delete()
 		}
 	}
 }
 
 tasks.register('buildSpigot', Exec) {
-	group 'spigot'
-	dependsOn tasks.downloadBuildTools
-
-	workingDir = runDir.asFile
-	commandLine = ["java", "-jar", buildToolsJar.asFile.absolutePath, "--rev", "1.21.6"]
+	group = 'spigot'
+	dependsOn tasks.named('downloadBuildTools')
 	onlyIf { !spigotJar.asFile.exists() }
+
+	workingDir = toolsDir.asFile
+	commandLine = [
+		javaExecutable,
+		"-Xmx2G",
+		"-jar",
+		buildToolsJar.asFile.absolutePath,
+		"--rev",
+		"1.21.6",
+		"--output-dir",
+		runDir.asFile.absolutePath
+	]
+
+	doFirst {
+		toolsDir.asFile.mkdirs()
+		runDir.asFile.mkdirs()
+	}
+}
+
+tasks.register('prepareServer') {
+	group = 'spigot'
+	dependsOn tasks.named('prepareDirs')
+
+	doLast {
+		def file = eulaFile.asFile
+		if (!file.exists()) {
+			file.text = "eula=true\n"
+		} else if (file.text.contains("eula=false")) {
+			file.text = file.text.replace("eula=false", "eula=true")
+		}
+	}
 }
 
 tasks.register('copyPlugin', Copy) {
-	group 'spigot'
+	group = 'spigot'
+	dependsOn tasks.named('prepareDirs')
 	dependsOn tasks.named('jar')
 
-	from layout.buildDirectory.file("libs/plugin.jar")
-	into layout.projectDirectory.dir("run/plugins")
+	from tasks.named('jar').flatMap { it.archiveFile }
+	into pluginsDir
+	duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
 
 tasks.register('runSpigotServer', Exec) {
-	group 'spigot'
-	dependsOn tasks.build
-	dependsOn tasks.copyPlugin
+	group = 'spigot'
+	dependsOn tasks.named('build')
+	dependsOn tasks.named('buildSpigot')
+	dependsOn tasks.named('prepareServer')
+	dependsOn tasks.named('copyPlugin')
 
-	workingDir = file("run")
-	commandLine = ["java", "-jar", spigotJar] as List<String>
+	workingDir = runDir.asFile
+	// Launch Spigot without 'nogui' and with headless disabled so it opens its separate Spigot server GUI window
+	commandLine = [
+		javaExecutable,
+		"-Djava.awt.headless=false",
+		"-Xms1G",
+		"-Xmx2G",
+		"-jar",
+		spigotJar.asFile.absolutePath
+	]
+
+	doFirst {
+		runDir.asFile.mkdirs()
+		if (!spigotJar.asFile.exists()) {
+			throw new GradleException("Spigot server jar not found at ${spigotJar.asFile.absolutePath}. Run buildSpigot first.")
+		}
+	}
 }
 
-//apply from: 'mcreator.gradle'
+if (file('mcreator.gradle').exists()) {
+	apply from: 'mcreator.gradle'
+}

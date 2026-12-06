@@ -1,1 +1,2 @@
-${input$entity} instanceof Player _player && _player.setSneaking(${input$boolean});
+if (${input$entity} instanceof Player _player)
+	_player.setSneaking(${input$boolean});

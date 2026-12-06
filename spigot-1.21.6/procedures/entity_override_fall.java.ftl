@@ -1,1 +1,1 @@
-${input$entity}.setFallDistance((float)${input$height});
+${input$entity}.setFallDistance(${opt.toFloat(input$height)});

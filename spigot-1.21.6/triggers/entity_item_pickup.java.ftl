@@ -1,6 +1,6 @@
 <#include "procedures.java.ftl">
 public class ${name}Procedure implements Listener {
-	@EventHandler public void onEntityPickupsItem(EntityPickupItem event) {
+	@EventHandler public void onEntityPickupsItem(EntityPickupItemEvent event) {
 		<#assign dependenciesCode><#compress>
 			<@procedureDependenciesCode dependencies, {
 			"x": "event.getEntity().getLocation().getX()",
@@ -8,7 +8,7 @@ public class ${name}Procedure implements Listener {
 			"z": "event.getEntity().getLocation().getZ()",
 			"world": "event.getEntity().getWorld()",
 			"entity": "event.getEntity()",
-			"itemstack": "event.getItem().getItem()",
+			"itemstack": "event.getItem().getItemStack()",
 			"event": "event"
 			}/>
 		</#compress></#assign>

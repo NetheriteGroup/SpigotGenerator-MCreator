@@ -1,5 +1,5 @@
 <#if generator.map(field$gamerulesnumber, "gamerules") != "null">
-	(world.getGameRuleValue(${generator.map(field$gamerulesboolean, "gamerules")}))
+	(java.util.Objects.requireNonNullElse(world.getGameRuleValue(${generator.map(field$gamerulesnumber, "gamerules")}), 0))
 <#else>
-	0
+	(0)
 </#if>

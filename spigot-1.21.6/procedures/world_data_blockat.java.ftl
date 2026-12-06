@@ -1,1 +1,1 @@
-(world.getBlockAt((int)${input$x},(int)${input$y},(int)${input$z}))
+/*@BlockState*/(world.getBlockAt(${opt.toInt(input$x)}, ${opt.toInt(input$y)}, ${opt.toInt(input$z)}).getState())

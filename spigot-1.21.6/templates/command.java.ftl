@@ -19,6 +19,9 @@
 
 package ${package}.commands;
 
+import java.util.Arrays;
+import java.util.HashMap;
+<#if w.hasElementsOfType("procedure")>import ${package}.procedures.*;</#if>
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.command.Command;
@@ -30,17 +33,17 @@ public class ${name} implements CommandExecutor {
 
 	@Override
 	public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-		if(label.equalsIgnoreCase("${data.commandName}") && sender.hasPermission("${data.commandName}.use")) {
+		if (cmd.getName().equalsIgnoreCase("${data.commandName}") && sender.hasPermission("${data.commandName}.use")) {
 			double x = 0;
 			double y = 0;
 			double z = 0;
 
 			Entity entity = null;
 
-			World world = null;
+			World world = sender.getServer().getWorlds().isEmpty() ? null : sender.getServer().getWorlds().get(0);
 
-			if (sender instanceof Entity) {
-				entity = (Entity) sender;
+			if (sender instanceof Entity _entity) {
+				entity = _entity;
 
 				x = entity.getLocation().getX();
 				y = entity.getLocation().getY();
@@ -48,12 +51,12 @@ public class ${name} implements CommandExecutor {
 
 				world = entity.getWorld();
 
-			} else if (sender instanceof BlockCommandSender) {
-				x = ((BlockCommandSender) sender).getBlock().getLocation().getX();
-				y = ((BlockCommandSender) sender).getBlock().getLocation().getY();
-				z = ((BlockCommandSender) sender).getBlock().getLocation().getZ();
+			} else if (sender instanceof BlockCommandSender _blockSender) {
+				x = _blockSender.getBlock().getLocation().getX();
+				y = _blockSender.getBlock().getLocation().getY();
+				z = _blockSender.getBlock().getLocation().getZ();
 
-				world = ((BlockCommandSender) sender).getBlock().getWorld();
+				world = _blockSender.getBlock().getWorld();
 			}
 
 			${argscode}

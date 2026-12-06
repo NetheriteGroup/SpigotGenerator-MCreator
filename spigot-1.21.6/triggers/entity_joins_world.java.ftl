@@ -7,7 +7,7 @@ public class ${name}Procedure implements Listener {
 			"y": "event.getEntity().getLocation().getY()",
 			"z": "event.getEntity().getLocation().getZ()",
 			"world": "event.getEntity().getWorld()",
-			"entity": "event.getEntity()"
+			"entity": "event.getEntity()",
 			"event": "event"
 			}/>
 		</#compress></#assign>

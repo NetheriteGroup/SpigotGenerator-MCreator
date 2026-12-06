@@ -1,1 +1,1 @@
-(world.getBlockAt((int)${input$x},(int)${input$y},(int)${input$z}).getLightLevel())
+(world.getBlockAt(${opt.toInt(input$x)}, ${opt.toInt(input$y)}, ${opt.toInt(input$z)}).getLightLevel())

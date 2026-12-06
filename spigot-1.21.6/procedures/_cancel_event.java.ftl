@@ -1,3 +1,3 @@
-if(event != null && event instanceof Cancellable){
-	event.setCancelled(true);
+if (event instanceof Cancellable _cancellable) {
+	_cancellable.setCancelled(true);
 }

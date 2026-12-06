@@ -17,19 +17,22 @@
 <#-- @formatter:off -->
 package ${package}.procedures;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.bukkit.event.Listener;
 import org.bukkit.event.Event;
 
 <#assign nullableDependencies = []/>
 <#list dependencies as dependency>
-	<#if dependency.getType(generator.getWorkspace()) != "double"
-		&& dependency.getType(generator.getWorkspace()) != "LevelAccessor"
-		&& dependency.getType(generator.getWorkspace()) != "ItemStack"
-		&& dependency.getType(generator.getWorkspace()) != "BlockState"
-		&& dependency.getType(generator.getWorkspace()) != "InteractionResult"
-		&& dependency.getType(generator.getWorkspace()) != "boolean"
-		&& dependency.getType(generator.getWorkspace()) != "CommandContext<CommandSourceStack>">
+	<#assign depType = dependency.getType(generator.getWorkspace())/>
+	<#if depType != "double"
+		&& depType != "int"
+		&& depType != "float"
+		&& depType != "long"
+		&& depType != "boolean"
+		&& depType != "World"
+		&& depType != "ItemStack"
+		&& depType != "BlockState"
+		&& depType != "CommandContext<CommandSourceStack>">
 		<#assign nullableDependencies += [dependency.getName()]/>
 	</#if>
 </#list>

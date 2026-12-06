@@ -1,1 +1,1 @@
-(world instanceof World _world) ? _world.getBlockAt((int)${input$x},(int)${input$y},(int)${input$z}).getBlockPower() : 0
+(world.getBlockAt(${opt.toInt(input$x)}, ${opt.toInt(input$y)}, ${opt.toInt(input$z)}).getBlockPower())

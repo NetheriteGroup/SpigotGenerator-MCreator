@@ -1,1 +1,1 @@
-world.createExplosion((double) ${input$x}, (double) ${input$y},(double)  ${input$z}, (float) ${input$power});
+world.createExplosion(${input$x}, ${input$y}, ${input$z}, ${opt.toFloat(input$power)});

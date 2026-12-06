@@ -1,1 +1,1 @@
-(world.getBlockAt((int)${input$x},(int)${input$y},(int)${input$z}).getBlockData().getMaterial().isAir())
+(world.getBlockAt(${opt.toInt(input$x)}, ${opt.toInt(input$y)}, ${opt.toInt(input$z)}).getBlockData().getMaterial().isAir())

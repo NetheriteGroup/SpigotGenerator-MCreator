@@ -18,13 +18,17 @@
 package ${package}.init;
 
 import org.bukkit.plugin.java.JavaPlugin;
+<#list commands as command>
+import ${package}.commands.${command.getModElement().getName()};
+</#list>
 
 public class ${JavaModName}Commands {
 
 	public static void register(JavaPlugin plugin) {
-	    <#list commands as command>
+		<#list commands as command>
+		if (plugin.getCommand("${command.commandName}") != null)
 			plugin.getCommand("${command.commandName}").setExecutor(new ${command.getModElement().getName()}());
-	    </#list>
+		</#list>
 	}
 }
 <#-- @formatter:on -->

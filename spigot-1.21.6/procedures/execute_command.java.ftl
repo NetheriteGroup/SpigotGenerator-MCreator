@@ -1,2 +1,1 @@
-if(${input$entity} instanceof Player _player)
-	_player.performCommand(${input$command});
+Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ${input$command});

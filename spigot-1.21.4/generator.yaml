@@ -1,18 +1,11 @@
 name: Minecraft Spigot for 1.21.4
 status: stable
 buildfileversion: 1.1
-subversion: 6
-
-import:
-  - datapack-1.21.4:
-    exclude:
-      - features
-      - jsontriggers
+subversion: 8
 
 gradle:
   export_file: "build/libs/plugin.jar"
   run_server: runSpigotServer
-  sync_task: buildSpigot
 
 source_root: "@WORKSPACEROOT/src/main/java"
 res_root: "@WORKSPACEROOT/src/main/resources"
@@ -20,9 +13,37 @@ res_root: "@WORKSPACEROOT/src/main/resources"
 import_formatter:
   duplicates_whitelist:
     - java.util
-    - net.minecraft
     - org.bukkit
     - org.spigotmc
+  priority_imports:
+    Nullable: org.jetbrains.annotations
+    Material: org.bukkit
+    Location: org.bukkit
+    World: org.bukkit
+    Bukkit: org.bukkit
+    Sound: org.bukkit
+    Particle: org.bukkit
+    GameMode: org.bukkit
+    GameRule: org.bukkit
+    NamespacedKey: org.bukkit
+    Registry: org.bukkit
+    ChatColor: org.bukkit
+    Axis: org.bukkit
+    Color: org.bukkit
+    Entity: org.bukkit.entity
+    LivingEntity: org.bukkit.entity
+    Player: org.bukkit.entity
+    EntityType: org.bukkit.entity
+    ItemStack: org.bukkit.inventory
+    EquipmentSlot: org.bukkit.inventory
+    BlockFace: org.bukkit.block
+    Biome: org.bukkit.block
+    BlockData: org.bukkit.block.data
+    Enchantment: org.bukkit.enchantments
+    Attribute: org.bukkit.attribute
+    PotionEffect: org.bukkit.potion
+    PotionEffectType: org.bukkit.potion
+    Vector: org.bukkit.util
 
 base_templates:
 - template: modbase/mod.java.ftl

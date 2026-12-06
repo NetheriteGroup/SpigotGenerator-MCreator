@@ -8,7 +8,9 @@ public class ${name}Procedure implements Listener {
 			"z": "event.getEntity().getLocation().getZ()",
 			"world": "event.getEntity().getWorld()",
 			"entity": "event.getEntity()",
+			"sourceentity": "event.getEntity().getKiller()",
 			"droppedexperience": "event.getDroppedExp()",
+			"originalexperience": "event.getDroppedExp()",
 			"event": "event"
 			}/>
 		</#compress></#assign>

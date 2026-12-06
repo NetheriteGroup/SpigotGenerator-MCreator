@@ -1,1 +1,1 @@
-(${input$entity}.getFireTicks() > 0)
+(${input$entity} != null && ${input$entity}.getFireTicks() > 0)

@@ -14,7 +14,10 @@
 
 package ${package};
 
+import org.bukkit.Server;
 import org.bukkit.plugin.java.JavaPlugin;
+<#if w.hasElementsOfType("command")>import ${package}.init.${JavaModName}Commands;</#if>
+<#if w.hasElementsOfType("procedure")>import ${package}.init.${JavaModName}Procedures;</#if>
 
 public class ${JavaModName} extends JavaPlugin {
 

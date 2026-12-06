@@ -2,9 +2,13 @@ _default: Object
 number: double
 string: String
 boolean: boolean
-blockstate: BlockState
+logic: boolean
+blockstate: BlockData
 itemstack: ItemStack
 world: World
 entity: Entity
 map: HashMap
-direction: Direction
+direction: BlockFace
+damagesource: EntityDamageEvent.DamageCause
+advancement: Advancement
+dimensiontype: World.Environment

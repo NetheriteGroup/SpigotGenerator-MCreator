@@ -1,1 +1,1 @@
-${input$entity} instanceof Player _entity && _entity.isSneaking()
+(${input$entity} instanceof Player _entity && _entity.isSneaking())

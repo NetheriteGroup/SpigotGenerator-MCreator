@@ -1,2 +1,3 @@
-if(${input$entity} instanceof Player _player)
-	_player.playSound(_player.getLocation(), Sound.valueOf("${generator.map(field$sound, "sounds")}, (float)${input$level}, (float)${input$pitch}"))
+<#assign catMap = {"master": "MASTER", "music": "MUSIC", "record": "RECORDS", "records": "RECORDS", "weather": "WEATHER", "block": "BLOCKS", "blocks": "BLOCKS", "hostile": "HOSTILE", "neutral": "NEUTRAL", "player": "PLAYERS", "players": "PLAYERS", "ambient": "AMBIENT", "voice": "VOICE"}>
+<#assign soundCat = catMap[(field$soundcategory!"neutral")?lower_case]!"NEUTRAL">
+world.playSound(new Location(world, ${input$x}, ${input$y}, ${input$z}), "${generator.map(field$sound, "sounds")}", SoundCategory.${soundCat}, (float) ${input$level}, (float) ${input$pitch});

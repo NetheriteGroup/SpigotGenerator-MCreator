@@ -1,1 +1,1 @@
-(${input$compareTo} instanceof ${generator.map(field$entity, "entities", 0)})
+(${input$compareTo} != null && ${input$compareTo}.getType() == ${generator.map(field$entity, "entities", 1)})

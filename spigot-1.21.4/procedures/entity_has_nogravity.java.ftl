@@ -1,1 +1,1 @@
-(!${input$entity}.hasGravity())
+(${input$entity} != null && !${input$entity}.hasGravity())

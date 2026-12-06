@@ -1,1 +1,2 @@
-${input$entity}.leaveVehicle();
+if (${input$entity} != null)
+	${input$entity}.leaveVehicle();

@@ -1,1 +1,1 @@
-(${input$entity}.isGlowing())
+(${input$entity} != null && ${input$entity}.isGlowing())

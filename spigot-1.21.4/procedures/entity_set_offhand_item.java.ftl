@@ -1,6 +1,6 @@
 <#include "mcitems.ftl">
-if (${input$entity} instanceof Player _entity) {
-	ItemStack _setstack = ${mappedMCItemToItemStackCode(input$item, 1)};
+if (${input$entity} instanceof LivingEntity _entity && _entity.getEquipment() != null) {
+	ItemStack _setstack = ${mappedMCItemToItemStackCode(input$item, 1)}.clone();
 	_setstack.setAmount(${opt.toInt(input$amount)});
-	_entity.getInventory().setItemInOffHand(_setstack);
+	_entity.getEquipment().setItemInOffHand(_setstack);
 }

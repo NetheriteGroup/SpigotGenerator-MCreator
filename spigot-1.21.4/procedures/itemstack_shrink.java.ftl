@@ -1,2 +1,5 @@
 <#include "mcitems.ftl">
-${mappedMCItemToItemStackCode(input$item, 1)}.setAmount(${mappedMCItemToItemStackCode(input$item, 1)}.getAmount() - ${opt.toInt(input$amount)});
+{
+	ItemStack _item = ${mappedMCItemToItemStackCode(input$item, 1)};
+	_item.setAmount(Math.max(0, _item.getAmount() - ${opt.toInt(input$amount)}));
+}

@@ -1,1 +1,1 @@
-/*@float*/(world.getGameTime())
+(world.getGameTime())

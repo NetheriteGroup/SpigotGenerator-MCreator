@@ -1,1 +1,2 @@
-_player.setInvulnerable(${input$condition});
+if (${input$entity} != null)
+	${input$entity}.setInvulnerable(${input$condition});

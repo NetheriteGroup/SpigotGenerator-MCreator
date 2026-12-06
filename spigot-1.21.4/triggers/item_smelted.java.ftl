@@ -1,16 +1,14 @@
 <#include "procedures.java.ftl">
-import org.bukkit.entity.Item;
-
 public class ${name}Procedure implements Listener {
-	@EventHandler public void onItemCSmelted(FurnaceSmeltEvent event) {
+	@EventHandler public void onItemSmelted(FurnaceExtractEvent event) {
 		<#assign dependenciesCode><#compress>
 			<@procedureDependenciesCode dependencies, {
-			"x": "event.getEntity().getLocation().getX()",
-			"y": "event.getEntity().getLocation().getY()",
-			"z": "event.getEntity().getLocation().getZ()",
-			"world": "event.getEntity().getWorld()",
-			"entity": "event.getEntity()",
-			"itemstack": "event.getResult()",
+			"x": "event.getPlayer().getLocation().getX()",
+			"y": "event.getPlayer().getLocation().getY()",
+			"z": "event.getPlayer().getLocation().getZ()",
+			"world": "event.getPlayer().getWorld()",
+			"entity": "event.getPlayer()",
+			"itemstack": "new ItemStack(event.getItemType(), event.getItemAmount())",
 			"event": "event"
 			}/>
 		</#compress></#assign>

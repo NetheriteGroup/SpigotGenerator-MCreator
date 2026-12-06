@@ -1,1 +1,1 @@
-/*@int*/(${input$entity}.getFireTicks())
+/*@int*/(${input$entity} != null ? ${input$entity}.getFireTicks() : 0)

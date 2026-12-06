@@ -1,1 +1,1 @@
-/*@int*/(${input$entity}.getFreezeTicks())
+/*@int*/(${input$entity} != null ? ${input$entity}.getFreezeTicks() : 0)

@@ -1,1 +1,1 @@
-/*@int*/(world.getSpawnLocation().getY())
+/*@int*/(world.getSpawnLocation().getBlockY())

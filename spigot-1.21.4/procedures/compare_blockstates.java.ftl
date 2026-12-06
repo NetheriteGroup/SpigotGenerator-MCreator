@@ -1,2 +1,2 @@
 <#include "mcitems.ftl">
-(${mappedBlockToBlockStateCode(input$a)} == ${mappedBlockToBlockStateCode(input$b)})
+(${mappedBlockToBlockStateCode(input$a)}.equals(${mappedBlockToBlockStateCode(input$b)}))

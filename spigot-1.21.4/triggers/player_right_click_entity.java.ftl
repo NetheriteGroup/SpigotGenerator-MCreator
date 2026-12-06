@@ -3,11 +3,11 @@ public class ${name}Procedure implements Listener {
 	@EventHandler public void onPlayerInteractEntity(PlayerInteractEntityEvent event) {
 		<#assign dependenciesCode><#compress>
 			<@procedureDependenciesCode dependencies, {
-			"x": "event.getClickedEntity().getLocation().getX()",
-			"y": "event.getClickedEntity().getLocation().getY()",
-			"z": "event.getClickedEntity().getLocation().getZ()",
+			"x": "event.getRightClicked().getLocation().getX()",
+			"y": "event.getRightClicked().getLocation().getY()",
+			"z": "event.getRightClicked().getLocation().getZ()",
 			"world": "event.getPlayer().getWorld()",
-			"entity": "event.getClickedEntity()",
+			"entity": "event.getRightClicked()",
 			"sourceentity": "event.getPlayer()",
 			"event": "event"
 			}/>

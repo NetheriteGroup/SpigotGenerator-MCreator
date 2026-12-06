@@ -8,6 +8,7 @@ public class ${name}Procedure implements Listener {
 			"z": "event.getPlayer().getLocation().getZ()",
 			"world": "event.getPlayer().getWorld()",
 			"entity": "event.getPlayer()",
+			"endconquered": "(event.getRespawnReason() == PlayerRespawnEvent.RespawnReason.END_PORTAL)",
 			"event": "event"
 			}/>
 		</#compress></#assign>

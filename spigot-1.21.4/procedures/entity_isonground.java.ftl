@@ -1,1 +1,1 @@
-(${input$entity}.isOnGround())
+(${input$entity} != null && ${input$entity}.isOnGround())

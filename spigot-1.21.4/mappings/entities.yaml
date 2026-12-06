@@ -1,120 +1,401 @@
-_default: zombie
+_default:
+  - Zombie
+  - EntityType.ZOMBIE
 _mcreator_prefix: "CUSTOM:"
 _mcreator_map_template: "@modid:@registryname"
-EntityAreaEffectCloud: area_effect_cloud
-EntityArmorStand: armor_stand
-EntityArrow: arrow
-EntityAxolotl: axolotl
-EntityBat: bat
-EntityBee: bee
-EntityBlaze: blaze
-EntityBlockDisplay: block_display
-EntityBoat: boat
-EntityCamel: camel
-EntityCat: cat
-EntityCaveSpider: cave_spider
-EntityChicken: chicken
-EntityCod: cod
-EntityCow: cow
-EntityCreeper: creeper
-EntityDonkey: donkey
-EntityDolphin: dolphin
-EntityDragonFireball: dragon_fireball
-EntityDrowned: drowned
-EntityElderGuardian: elder_guardian
-EntityEnderCrystal: end_crystal
-EntityDragon: ender_dragon
-EntityEnderman: enderman
-EntityEndermite: endermite
-EntityEvoker: evoker
-EntityEvokerFangs: evoker_fangs
-EntityXPOrb: experience_orb
-EntityEnderEye: eye_of_ender
-EntityFallingBlock: falling_block
-EntityFireworkRocket: firework_rocket
-EntityFox: fox
-EntityGhast: ghast
-EntityGiantZombie: giant
-EntityGoat: goat
-EntityGuardian: guardian
-EntityHoglin: hoglin
-EntityHorse: horse
-EntityHusk: husk
-EntityIllusionIllager: illusioner
-EntityIronGolem: iron_golem
-EntityItem: item
-EntityItemFrame: item_frame
-EntityGlowItemFrame: glow_item_frame
-EntityFireball: fireball
-EntityLeashKnot: leash_knot
-EntityLlama: llama
-EntityLlamaSpit: llama_spit
-EntityMagmaCube: magma_cube
-EntityMarker: marker
-EntityMinecart: minecart
-EntityMinecartChest: chest_minecart
-EntityMinecartCommandBlock: command_block_minecart
-EntityMinecartFurnace: furnace_minecart
-EntityMinecartHopper: hopper_minecart
-EntityMinecartMobSpawner: spawner_minecart
-EntityMinecartTNT: tnt_minecart
-EntityMule: mule
-EntityMooshroom: mooshroom
-EntityOcelot: ocelot
-EntityPainting: painting
-EntityPanda: panda
-EntityParrot: parrot
-EntityPig: pig
-EntityPillager: pillager
-EntityPiglin: piglin
-EntityPiglinBrute: piglin_brute
-EntityPigZombie: zombified_piglin
-EntityPolarBear: polar_bear
-EntityPufferfish: pufferfish
-EntityTNTPrimed: tnt
-EntityRabbit: rabbit
-EntitySalmon: salmon
-EntitySheep: sheep
-EntityShulker: shulker
-EntityShulkerBullet: shulker_bullet
-EntitySilverfish: silverfish
-EntitySkeleton: skeleton
-EntitySkeletonHorse: skeleton_horse
-EntitySlime: slime
-EntitySmallFireball: small_fireball
-EntitySniffer: sniffer
-EntitySnowman: snow_golem
-EntitySnowball: snowball
-EntitySpectralArrow: spectral_arrow
-EntitySpider: spider
-EntitySquid: squid
-EntityStrider: strider
-EntityGlowSquid: glow_squid
-EntityStray: stray
-EntityTraderLlama: trader_llama
-EntityTropicalFish: tropical_fish
-EntityTurtle: turtle
-EntityEgg: egg
-EntityEnderPearl: ender_pearl
-EntityExpBottle: experience_bottle
-EntityPotion: potion
-EntityTrident: trident
-EntityVex: vex
-EntityVillager: villager
-EntityVindicator: vindicator
-EntityWanderingTrader: wandering_trader
-EntityWitch: witch
-EntityWither: wither
-EntityWitherSkeleton: wither_skeleton
-EntityWitherSkull: wither_skull
-EntityWolf: wolf
-EntityZoglin: zoglin
-EntityZombie: zombie
-EntityZombieHorse: zombie_horse
-EntityZombieVillager: zombie_villager
-EntityPhantom: phantom
-EntityRavager: ravager
-EntityLightningBolt: lightning_bolt
-EntityPlayer: player
-EntityPlayerMP: player
-EntityFishHook: fishing_bobber
+EntityAllay:
+  - Allay
+  - EntityType.ALLAY
+EntityAreaEffectCloud:
+  - AreaEffectCloud
+  - EntityType.AREA_EFFECT_CLOUD
+EntityArmadillo:
+  - Armadillo
+  - EntityType.ARMADILLO
+EntityArmorStand:
+  - ArmorStand
+  - EntityType.ARMOR_STAND
+EntityArrow:
+  - Arrow
+  - EntityType.ARROW
+EntityAxolotl:
+  - Axolotl
+  - EntityType.AXOLOTL
+EntityBat:
+  - Bat
+  - EntityType.BAT
+EntityBee:
+  - Bee
+  - EntityType.BEE
+EntityBlaze:
+  - Blaze
+  - EntityType.BLAZE
+EntityBlockDisplay:
+  - BlockDisplay
+  - EntityType.BLOCK_DISPLAY
+EntityBoat:
+  - OakBoat
+  - EntityType.OAK_BOAT
+EntityBogged:
+  - Bogged
+  - EntityType.BOGGED
+EntityBreeze:
+  - Breeze
+  - EntityType.BREEZE
+EntityBreezeWindCharge:
+  - BreezeWindCharge
+  - EntityType.BREEZE_WIND_CHARGE
+EntityCamel:
+  - Camel
+  - EntityType.CAMEL
+EntityCat:
+  - Cat
+  - EntityType.CAT
+EntityCaveSpider:
+  - CaveSpider
+  - EntityType.CAVE_SPIDER
+EntityChestBoat:
+  - OakChestBoat
+  - EntityType.OAK_CHEST_BOAT
+EntityChicken:
+  - Chicken
+  - EntityType.CHICKEN
+EntityCod:
+  - Cod
+  - EntityType.COD
+EntityCow:
+  - Cow
+  - EntityType.COW
+EntityCreaking:
+  - Creaking
+  - EntityType.CREAKING
+EntityCreeper:
+  - Creeper
+  - EntityType.CREEPER
+EntityDonkey:
+  - Donkey
+  - EntityType.DONKEY
+EntityDolphin:
+  - Dolphin
+  - EntityType.DOLPHIN
+EntityDragonFireball:
+  - DragonFireball
+  - EntityType.DRAGON_FIREBALL
+EntityDrowned:
+  - Drowned
+  - EntityType.DROWNED
+EntityElderGuardian:
+  - ElderGuardian
+  - EntityType.ELDER_GUARDIAN
+EntityEnderCrystal:
+  - EnderCrystal
+  - EntityType.END_CRYSTAL
+EntityDragon:
+  - EnderDragon
+  - EntityType.ENDER_DRAGON
+EntityEnderman:
+  - Enderman
+  - EntityType.ENDERMAN
+EntityEndermite:
+  - Endermite
+  - EntityType.ENDERMITE
+EntityEvoker:
+  - Evoker
+  - EntityType.EVOKER
+EntityEvokerFangs:
+  - EvokerFangs
+  - EntityType.EVOKER_FANGS
+EntityXPOrb:
+  - ExperienceOrb
+  - EntityType.EXPERIENCE_ORB
+EntityEnderEye:
+  - EnderSignal
+  - EntityType.EYE_OF_ENDER
+EntityFallingBlock:
+  - FallingBlock
+  - EntityType.FALLING_BLOCK
+EntityFireworkRocket:
+  - Firework
+  - EntityType.FIREWORK_ROCKET
+EntityFox:
+  - Fox
+  - EntityType.FOX
+EntityFrog:
+  - Frog
+  - EntityType.FROG
+EntityGhast:
+  - Ghast
+  - EntityType.GHAST
+EntityGiantZombie:
+  - Giant
+  - EntityType.GIANT
+EntityGoat:
+  - Goat
+  - EntityType.GOAT
+EntityGuardian:
+  - Guardian
+  - EntityType.GUARDIAN
+EntityHoglin:
+  - Hoglin
+  - EntityType.HOGLIN
+EntityHorse:
+  - Horse
+  - EntityType.HORSE
+EntityHusk:
+  - Husk
+  - EntityType.HUSK
+EntityIllusionIllager:
+  - Illusioner
+  - EntityType.ILLUSIONER
+EntityInteraction:
+  - Interaction
+  - EntityType.INTERACTION
+EntityIronGolem:
+  - IronGolem
+  - EntityType.IRON_GOLEM
+EntityItem:
+  - Item
+  - EntityType.ITEM
+EntityItemDisplay:
+  - ItemDisplay
+  - EntityType.ITEM_DISPLAY
+EntityItemFrame:
+  - ItemFrame
+  - EntityType.ITEM_FRAME
+EntityGlowItemFrame:
+  - GlowItemFrame
+  - EntityType.GLOW_ITEM_FRAME
+EntityFireball:
+  - LargeFireball
+  - EntityType.FIREBALL
+EntityLeashKnot:
+  - LeashHitch
+  - EntityType.LEASH_KNOT
+EntityLlama:
+  - Llama
+  - EntityType.LLAMA
+EntityLlamaSpit:
+  - LlamaSpit
+  - EntityType.LLAMA_SPIT
+EntityMagmaCube:
+  - MagmaCube
+  - EntityType.MAGMA_CUBE
+EntityMarker:
+  - Marker
+  - EntityType.MARKER
+EntityMinecart:
+  - RideableMinecart
+  - EntityType.MINECART
+EntityMinecartChest:
+  - StorageMinecart
+  - EntityType.CHEST_MINECART
+EntityMinecartCommandBlock:
+  - CommandMinecart
+  - EntityType.COMMAND_BLOCK_MINECART
+EntityMinecartFurnace:
+  - PoweredMinecart
+  - EntityType.FURNACE_MINECART
+EntityMinecartHopper:
+  - HopperMinecart
+  - EntityType.HOPPER_MINECART
+EntityMinecartMobSpawner:
+  - SpawnerMinecart
+  - EntityType.SPAWNER_MINECART
+EntityMinecartTNT:
+  - ExplosiveMinecart
+  - EntityType.TNT_MINECART
+EntityMule:
+  - Mule
+  - EntityType.MULE
+EntityMooshroom:
+  - MushroomCow
+  - EntityType.MOOSHROOM
+EntityOcelot:
+  - Ocelot
+  - EntityType.OCELOT
+EntityOminousItemSpawner:
+  - OminousItemSpawner
+  - EntityType.OMINOUS_ITEM_SPAWNER
+EntityPainting:
+  - Painting
+  - EntityType.PAINTING
+EntityPanda:
+  - Panda
+  - EntityType.PANDA
+EntityParrot:
+  - Parrot
+  - EntityType.PARROT
+EntityPig:
+  - Pig
+  - EntityType.PIG
+EntityPillager:
+  - Pillager
+  - EntityType.PILLAGER
+EntityPiglin:
+  - Piglin
+  - EntityType.PIGLIN
+EntityPiglinBrute:
+  - PiglinBrute
+  - EntityType.PIGLIN_BRUTE
+EntityPigZombie:
+  - PigZombie
+  - EntityType.ZOMBIFIED_PIGLIN
+EntityPolarBear:
+  - PolarBear
+  - EntityType.POLAR_BEAR
+EntityPufferfish:
+  - PufferFish
+  - EntityType.PUFFERFISH
+EntityTNTPrimed:
+  - TNTPrimed
+  - EntityType.TNT
+EntityRabbit:
+  - Rabbit
+  - EntityType.RABBIT
+EntitySalmon:
+  - Salmon
+  - EntityType.SALMON
+EntitySheep:
+  - Sheep
+  - EntityType.SHEEP
+EntityShulker:
+  - Shulker
+  - EntityType.SHULKER
+EntityShulkerBullet:
+  - ShulkerBullet
+  - EntityType.SHULKER_BULLET
+EntitySilverfish:
+  - Silverfish
+  - EntityType.SILVERFISH
+EntitySkeleton:
+  - Skeleton
+  - EntityType.SKELETON
+EntitySkeletonHorse:
+  - SkeletonHorse
+  - EntityType.SKELETON_HORSE
+EntitySlime:
+  - Slime
+  - EntityType.SLIME
+EntitySmallFireball:
+  - SmallFireball
+  - EntityType.SMALL_FIREBALL
+EntitySniffer:
+  - Sniffer
+  - EntityType.SNIFFER
+EntitySnowman:
+  - Snowman
+  - EntityType.SNOW_GOLEM
+EntitySnowball:
+  - Snowball
+  - EntityType.SNOWBALL
+EntitySpectralArrow:
+  - SpectralArrow
+  - EntityType.SPECTRAL_ARROW
+EntitySpider:
+  - Spider
+  - EntityType.SPIDER
+EntitySquid:
+  - Squid
+  - EntityType.SQUID
+EntityStrider:
+  - Strider
+  - EntityType.STRIDER
+EntityGlowSquid:
+  - GlowSquid
+  - EntityType.GLOW_SQUID
+EntityStray:
+  - Stray
+  - EntityType.STRAY
+EntityTadpole:
+  - Tadpole
+  - EntityType.TADPOLE
+EntityTextDisplay:
+  - TextDisplay
+  - EntityType.TEXT_DISPLAY
+EntityTraderLlama:
+  - TraderLlama
+  - EntityType.TRADER_LLAMA
+EntityTropicalFish:
+  - TropicalFish
+  - EntityType.TROPICAL_FISH
+EntityTurtle:
+  - Turtle
+  - EntityType.TURTLE
+EntityEgg:
+  - Egg
+  - EntityType.EGG
+EntityEnderPearl:
+  - EnderPearl
+  - EntityType.ENDER_PEARL
+EntityExpBottle:
+  - ThrownExpBottle
+  - EntityType.EXPERIENCE_BOTTLE
+EntityPotion:
+  - ThrownPotion
+  - EntityType.POTION
+EntityTrident:
+  - Trident
+  - EntityType.TRIDENT
+EntityVex:
+  - Vex
+  - EntityType.VEX
+EntityVillager:
+  - Villager
+  - EntityType.VILLAGER
+EntityVindicator:
+  - Vindicator
+  - EntityType.VINDICATOR
+EntityWanderingTrader:
+  - WanderingTrader
+  - EntityType.WANDERING_TRADER
+EntityWarden:
+  - Warden
+  - EntityType.WARDEN
+EntityWindCharge:
+  - WindCharge
+  - EntityType.WIND_CHARGE
+EntityWitch:
+  - Witch
+  - EntityType.WITCH
+EntityWither:
+  - Wither
+  - EntityType.WITHER
+EntityWitherSkeleton:
+  - WitherSkeleton
+  - EntityType.WITHER_SKELETON
+EntityWitherSkull:
+  - WitherSkull
+  - EntityType.WITHER_SKULL
+EntityWolf:
+  - Wolf
+  - EntityType.WOLF
+EntityZoglin:
+  - Zoglin
+  - EntityType.ZOGLIN
+EntityZombie:
+  - Zombie
+  - EntityType.ZOMBIE
+EntityZombieHorse:
+  - ZombieHorse
+  - EntityType.ZOMBIE_HORSE
+EntityZombieVillager:
+  - ZombieVillager
+  - EntityType.ZOMBIE_VILLAGER
+EntityPhantom:
+  - Phantom
+  - EntityType.PHANTOM
+EntityRavager:
+  - Ravager
+  - EntityType.RAVAGER
+EntityLightningBolt:
+  - LightningStrike
+  - EntityType.LIGHTNING_BOLT
+EntityPlayer:
+  - Player
+  - EntityType.PLAYER
+EntityPlayerMP:
+  - Player
+  - EntityType.PLAYER
+EntityFishHook:
+  - FishHook
+  - EntityType.FISHING_BOBBER

@@ -1,1 +1,1 @@
-(!${input$entity}.isDead())
+(${input$entity} != null && !${input$entity}.isDead())

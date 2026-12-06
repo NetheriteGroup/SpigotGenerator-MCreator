@@ -1,1 +1,1 @@
-(${input$entity}.getVehicle())
+(${input$entity} != null ? ${input$entity}.getVehicle() : null)

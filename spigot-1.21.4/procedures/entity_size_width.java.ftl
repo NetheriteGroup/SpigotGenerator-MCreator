@@ -1,1 +1,1 @@
-(${input$entity}.getWidth())
+(${input$entity} != null ? ${input$entity}.getWidth() : 0)

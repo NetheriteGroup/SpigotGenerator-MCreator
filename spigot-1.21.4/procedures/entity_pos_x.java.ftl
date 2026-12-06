@@ -1,1 +1,1 @@
-${input$entity}.getLocation().getX()
+(${input$entity} != null ? ${input$entity}.getLocation().getX() : 0)

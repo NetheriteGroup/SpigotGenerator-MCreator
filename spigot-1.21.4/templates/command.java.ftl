@@ -39,16 +39,14 @@ public class ${name} implements CommandExecutor {
 				entity = (Entity) sender;
 
 				x = entity.getLocation().getX();
-				y = entity.getLocation().getX();
-				z = entity.getLocation().getX();
+				y = entity.getLocation().getY();
+				z = entity.getLocation().getZ();
 
 				world = entity.getWorld();
-
-
 			} else if (sender instanceof BlockCommandSender) {
 				x = ((BlockCommandSender) sender).getBlock().getLocation().getX();
-				y = ((BlockCommandSender) sender).getBlock().getLocation().getX();
-				z = ((BlockCommandSender) sender).getBlock().getLocation().getX();
+				y = ((BlockCommandSender) sender).getBlock().getLocation().getY();
+				z = ((BlockCommandSender) sender).getBlock().getLocation().getZ();
 
 				world = ((BlockCommandSender) sender).getBlock().getWorld();
 			}

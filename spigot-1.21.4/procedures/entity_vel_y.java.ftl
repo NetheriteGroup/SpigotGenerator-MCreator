@@ -1,1 +1,1 @@
-(${input$entity}.getVelocity().getY())
+(${input$entity} != null ? ${input$entity}.getVelocity().getY() : 0)

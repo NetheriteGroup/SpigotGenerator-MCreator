@@ -1,15 +1,13 @@
 <#include "procedures.java.ftl">
-import org.bukkit.entity.Item;
-
 public class ${name}Procedure implements Listener {
 	@EventHandler public void onItemCrafted(CraftItemEvent event) {
 		<#assign dependenciesCode><#compress>
 			<@procedureDependenciesCode dependencies, {
-			"x": "event.getEntity().getLocation().getX()",
-			"y": "event.getEntity().getLocation().getY()",
-			"z": "event.getEntity().getLocation().getZ()",
-			"world": "event.getEntity().getWorld()",
-			"entity": "event.getEntity()",
+			"x": "event.getWhoClicked().getLocation().getX()",
+			"y": "event.getWhoClicked().getLocation().getY()",
+			"z": "event.getWhoClicked().getLocation().getZ()",
+			"world": "event.getWhoClicked().getWorld()",
+			"entity": "event.getWhoClicked()",
 			"itemstack": "event.getRecipe().getResult()",
 			"event": "event"
 			}/>

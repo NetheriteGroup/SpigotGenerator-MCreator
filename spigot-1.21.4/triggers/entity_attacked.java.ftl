@@ -8,6 +8,8 @@ public class ${name}Procedure implements Listener {
 			"z": "event.getEntity().getLocation().getZ()",
 			"world": "event.getEntity().getWorld()",
 			"entity": "event.getEntity()",
+			"sourceentity": "event.getDamageSource().getCausingEntity()",
+			"immediatesourceentity": "event.getDamageSource().getDirectEntity()",
 			"amount": "event.getFinalDamage()",
 			"damagesource": "event.getCause()",
 			"event": "event"

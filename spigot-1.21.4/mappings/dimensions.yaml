@@ -1,0 +1,12 @@
+_default:
+  - World.Environment.NORMAL
+  - "minecraft:overworld"
+Surface:
+  - World.Environment.NORMAL
+  - "minecraft:overworld"
+Nether:
+  - World.Environment.NETHER
+  - "minecraft:the_nether"
+End:
+  - World.Environment.THE_END
+  - "minecraft:the_end"

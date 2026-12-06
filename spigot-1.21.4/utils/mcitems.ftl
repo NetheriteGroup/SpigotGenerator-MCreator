@@ -1,24 +1,26 @@
 <#function mappedBlockToBlockStateCode mappedBlock>
     <#if mappedBlock?starts_with("/*@BlockState*/")>
-        <#return mappedBlock?replace("/*@BlockState*/","")>
+        <#return mappedBlock?replace("/*@BlockState*/", "")>
     <#elseif mappedBlock?contains("/*@?*/")>
         <#assign outputs = mappedBlock?keep_after("/*@?*/")?keep_before_last(")")>
         <#return mappedBlock?keep_before("/*@?*/") + "?" + mappedBlockToBlockStateCode(outputs?keep_before("/*@:*/"))
             + ":" + mappedBlockToBlockStateCode(outputs?keep_after("/*@:*/")) + ")">
     <#else>
-        <#return mappedBlockToBlock(mappedBlock) + ".getState()">
+        <#return mappedBlockToBlock(mappedBlock) + ".createBlockData()">
     </#if>
 </#function>
 
 <#function mappedBlockToBlock mappedBlock>
     <#if mappedBlock?starts_with("/*@BlockState*/")>
-        <#return mappedBlock?replace("/*@BlockState*/","") + ".getBlock()">
+        <#return mappedBlock?replace("/*@BlockState*/", "") + ".getMaterial()">
     <#elseif mappedBlock?contains("/*@?*/")>
         <#assign outputs = mappedBlock?keep_after("/*@?*/")?keep_before_last(")")>
         <#return mappedBlock?keep_before("/*@?*/") + "?" + mappedBlockToBlock(outputs?keep_before("/*@:*/"))
             + ":" + mappedBlockToBlock(outputs?keep_after("/*@:*/")) + ")">
-    <#else>
+    <#elseif mappedBlock?starts_with("Material.")>
         <#return mappedBlock>
+    <#else>
+        <#return "Material." + mappedBlock?remove_beginning("minecraft:")?upper_case>
     </#if>
 </#function>
 
@@ -29,16 +31,22 @@
         <#assign outputs = mappedBlock?keep_after("/*@?*/")?keep_before_last(")")>
         <#return mappedBlock?keep_before("/*@?*/") + "?" + mappedMCItemToItemStackCode(outputs?keep_before("/*@:*/"), amount)
             + ":" + mappedMCItemToItemStackCode(outputs?keep_after("/*@:*/"), amount) + ")">
+    <#elseif mappedBlock?starts_with("Material.")>
+        <#return toItemStack(mappedBlock, amount)>
     <#else>
-        <#return toItemStack("Material." + mappedBlock?upper_case, amount)>
+        <#return toItemStack("Material." + mappedBlock?remove_beginning("minecraft:")?upper_case, amount)>
     </#if>
 </#function>
 
 <#function toItemStack item amount>
-    <#if amount == 1>
-        <#return "new ItemStack(" + item + ")">
+    <#if amount?is_number>
+        <#if amount == 1>
+            <#return "new ItemStack(" + item + ")">
+        <#else>
+            <#return "new ItemStack(" + item + ", " + amount?floor + ")">
+        </#if>
     <#else>
-        <#return "new ItemStack(" + item + "," + (amount == amount?floor)?then(amount + ")","(int)(" + amount + "))")>
+        <#return "new ItemStack(" + item + ", (int) (" + amount + "))">
     </#if>
 </#function>
 

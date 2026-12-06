@@ -1,1 +1,1 @@
-(${input$a} == ${input$b})
+(java.util.Objects.equals(${input$a}, ${input$b}))

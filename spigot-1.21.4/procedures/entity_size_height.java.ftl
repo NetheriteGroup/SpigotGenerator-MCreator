@@ -1,1 +1,1 @@
-(${input$entity}.getHeight())
+(${input$entity} != null ? ${input$entity}.getHeight() : 0)

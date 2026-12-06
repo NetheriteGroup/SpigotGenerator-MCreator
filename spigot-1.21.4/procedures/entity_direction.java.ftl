@@ -1,1 +1,1 @@
-${input$entity}.getFacing()
+(${input$entity} != null ? ${input$entity}.getLocation().getYaw() : 0)

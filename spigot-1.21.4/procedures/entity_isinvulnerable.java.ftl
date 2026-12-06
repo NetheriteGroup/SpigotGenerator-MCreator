@@ -1,1 +1,1 @@
-${input$entity}.isInvulnerable()
+(${input$entity} != null && ${input$entity}.isInvulnerable())

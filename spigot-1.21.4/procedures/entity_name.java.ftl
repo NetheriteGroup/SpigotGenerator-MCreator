@@ -1,1 +1,1 @@
-(${input$entity} instanceof Player _player) ? _player.getDisplayName() : ${input$entity}.getCustomName()
+(${input$entity} == null ? "" : (${input$entity} instanceof Player _player ? _player.getDisplayName() : (${input$entity}.getCustomName() != null ? ${input$entity}.getCustomName() : ${input$entity}.getName())))

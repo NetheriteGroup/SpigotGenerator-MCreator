@@ -1,1 +1,2 @@
-${input$entity}.setFallDistance((float)${input$height});
+if (${input$entity} != null)
+	${input$entity}.setFallDistance((float) ${input$height});

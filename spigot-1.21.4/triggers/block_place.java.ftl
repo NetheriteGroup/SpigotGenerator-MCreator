@@ -11,8 +11,8 @@ public class ${name}Procedure implements Listener {
 			"pz": "event.getPlayer().getLocation().getZ()",
 			"world": "event.getBlock().getWorld()",
 			"entity": "event.getPlayer()",
-			"blockstate": "event.getBlockReplacedState()",
-			"placedagainst": "event.getBlockAgainst().getState()",
+			"blockstate": "event.getBlock().getBlockData()",
+			"placedagainst": "event.getBlockAgainst().getBlockData()",
 			"event": "event"
 			}/>
 		</#compress></#assign>

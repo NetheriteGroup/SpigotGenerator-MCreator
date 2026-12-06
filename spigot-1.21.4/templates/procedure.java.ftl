@@ -17,17 +17,15 @@
 <#-- @formatter:off -->
 package ${package}.procedures;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 <#assign nullableDependencies = []/>
 <#list dependencies as dependency>
 	<#if dependency.getType(generator.getWorkspace()) != "double"
-		&& dependency.getType(generator.getWorkspace()) != "LevelAccessor"
-		&& dependency.getType(generator.getWorkspace()) != "ItemStack"
-		&& dependency.getType(generator.getWorkspace()) != "BlockState"
-		&& dependency.getType(generator.getWorkspace()) != "InteractionResult"
-		&& dependency.getType(generator.getWorkspace()) != "boolean"
-		&& dependency.getType(generator.getWorkspace()) != "CommandContext<CommandSourceStack>">
+		&& dependency.getType(generator.getWorkspace()) != "int"
+		&& dependency.getType(generator.getWorkspace()) != "float"
+		&& dependency.getType(generator.getWorkspace()) != "long"
+		&& dependency.getType(generator.getWorkspace()) != "boolean">
 		<#assign nullableDependencies += [dependency.getName()]/>
 	</#if>
 </#list>

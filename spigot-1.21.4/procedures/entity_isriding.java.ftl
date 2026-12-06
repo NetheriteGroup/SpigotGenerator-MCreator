@@ -1,1 +1,1 @@
-${input$entity}.isInsideVehicle()
+(${input$entity} != null && ${input$entity}.isInsideVehicle())

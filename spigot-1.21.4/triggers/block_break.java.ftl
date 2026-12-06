@@ -12,7 +12,7 @@ public class ${name}Procedure implements Listener {
 			"pz": "event.getPlayer().getLocation().getZ()",
 			"world": "event.getBlock().getWorld()",
 			"entity": "event.getPlayer()",
-			"blockstate": "event.getBlock().getState()",
+			"blockstate": "event.getBlock().getBlockData()",
 			"event": "event"
 			}/>
 		</#compress></#assign>

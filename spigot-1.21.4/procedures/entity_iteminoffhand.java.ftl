@@ -1,1 +1,1 @@
-/*@ItemStack*/(${input$entity} instanceof Player _player ? _player.getInventory().getItemInOffHand():ItemStack.EMPTY)
+/*@ItemStack*/(${input$entity} instanceof LivingEntity _livEnt && _livEnt.getEquipment() != null ? _livEnt.getEquipment().getItemInOffHand() : new ItemStack(Material.AIR))

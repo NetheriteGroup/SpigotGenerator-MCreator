@@ -9,7 +9,7 @@ public class ${name}Procedure implements Listener {
 				"z": "event.getPlayer().getLocation().getZ()",
 				"world": "event.getPlayer().getWorld()",
 				"entity": "event.getPlayer()",
-				"itemstack": "event.getItem()",
+				"itemstack": "(event.getItem() != null ? event.getItem() : new ItemStack(Material.AIR))",
 				"event": "event"
 				}/>
 			</#compress></#assign>

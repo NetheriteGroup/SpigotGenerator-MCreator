@@ -1,0 +1,1 @@
+/*@int*/(java.util.concurrent.ThreadLocalRandom.current().nextInt(${opt.toInt(input$min)}, ${opt.toInt(input$max)} + 1))

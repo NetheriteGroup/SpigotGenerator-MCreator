@@ -1,0 +1,1 @@
+(${input$compareTo}.getType() == org.bukkit.entity.EntityType.${generator.map(field$entity, "entities")?replace("minecraft:", "")?upper_case})

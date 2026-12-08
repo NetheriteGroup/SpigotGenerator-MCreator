@@ -1,0 +1,1 @@
+(world != null ? world.getBlockAt((int) Math.floor(${input$x}), (int) Math.floor(${input$y}), (int) Math.floor(${input$z})).getBlockPower() : 0)

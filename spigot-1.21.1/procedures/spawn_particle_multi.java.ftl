@@ -1,0 +1,1 @@
+world.spawnParticle(org.bukkit.Particle.${generator.map(field$particle, "particles")}, ${input$x}, ${input$y}, ${input$z}, ${opt.toInt(input$count)}, ${input$dx}, ${input$dy}, ${input$dz}, ${input$speed});

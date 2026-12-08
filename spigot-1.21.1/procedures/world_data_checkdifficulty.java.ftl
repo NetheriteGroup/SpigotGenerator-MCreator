@@ -1,0 +1,1 @@
+(world.getDifficulty() == org.bukkit.Difficulty.${field$difficulty})

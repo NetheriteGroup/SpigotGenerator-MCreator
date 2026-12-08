@@ -1,0 +1,1 @@
+(${input$entity} instanceof org.bukkit.entity.Tameable _tamEnt && _tamEnt.isTamed())

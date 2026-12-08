@@ -1,0 +1,15 @@
+_default: Object
+number: double
+string: String
+boolean: boolean
+logic: boolean
+blockstate: BlockState
+itemstack: ItemStack
+world: World
+entity: Entity
+map: HashMap
+direction: BlockFace
+damagesource: org.bukkit.event.entity.EntityDamageEvent.DamageCause
+cmdcontext: HashMap<String, String>
+vector: org.bukkit.util.Vector
+actionresulttype: Object

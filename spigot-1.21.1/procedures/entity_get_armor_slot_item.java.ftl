@@ -1,0 +1,1 @@
+<#include "mcelements.ftl">/*@ItemStack*/(${input$entity} instanceof org.bukkit.entity.HumanEntity _entGetArmor && _entGetArmor.getInventory().getItem(${toArmorSlot(input$slotid)}) != null ? _entGetArmor.getInventory().getItem(${toArmorSlot(input$slotid)}) : new ItemStack(Material.AIR))

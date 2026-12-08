@@ -1,0 +1,1 @@
+(${input$entity} instanceof org.bukkit.entity.Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null)

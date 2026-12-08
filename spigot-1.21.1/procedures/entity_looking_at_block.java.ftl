@@ -1,0 +1,1 @@
+(${input$entity} instanceof LivingEntity _livEnt && _livEnt.getTargetBlockExact(${opt.toInt(input$maxdistance)}) != null)

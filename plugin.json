@@ -1,13 +1,13 @@
 {
   "id": "generator-spigot-1.21.1",
   "supportedversions": [
-    2026001,
     2026002
   ],
   "info": {
     "name": "Minecraft Spigot 1.21.1 Generator",
     "version": "1.0",
-    "description": "A Spigot 1.21.1 Plugin Generator for MCreator 2026.2 (aligned with built-in LTS 1.21.1)",
-    "author": "Netherite Group"
+    "description": "A Spigot 1.21.1 Plugin Generator for MCreator 2026.2",
+    "author": "Netherite Group",
+    "credits": "Based on Goldorion's spigot generator"
   }
 }

@@ -1,6 +1,6 @@
 # Spigot 1.21.1 Generator for MCreator 2026.3
 
-Server-side Minecraft Spigot 1.21.1 plugin generator for MCreator 2026.3 (aligned with MCreator 2026.3's built-in LTS 1.21.1 data pack).
+Server-side Minecraft Spigot 1.21.1 plugin generator for MCreator 2026.3.
 
 ## Packaging & Installation
 1. Zip the plugin files (`plugin.json`, `spigot-1.21.1/`, `lang/`, `META-INF/`) so `plugin.json` is at the root of the `.zip`.

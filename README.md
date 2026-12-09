@@ -1,14 +1,8 @@
-# Spigot Generator for MCreator 2026.1
-An unofficial plugin for [MCreator](https://mcreator.net/), a code generator for Minecraft. This plugin adds a [Spigot](https://www.spigotmc.org/) generator.
-**The current targeted Minecraft version is 1.21.4** (Based on the original framework by Goldorion).
-## Features
-* Commands
-* Procedures
-* Custom elements
-## Information
-- Make sure you use MCreator 2026.1
-- Plugins also require [Spigot](https://getbukkit.org/download/spigot) to function properly.
-## Credits/License
-- Updated to 1.21.4 by **Netherite Group**
-- Original Dev - [Goldorion](https://github.com/Goldorion)
-Licensed under the GNU Lesser General Public License, version 3.0
+# Spigot 1.21.1 Generator for MCreator 2026.2
+
+Server-side Minecraft Spigot 1.21.1 plugin generator for MCreator 2026.2.
+
+## Packaging & Installation
+1. Zip the plugin files (`plugin.json`, `spigot-1.21.1/`, `lang/`, `META-INF/`) so `plugin.json` is at the root of the `.zip`.
+2. Place the `.zip` into `%userprofile%\.mcreator\plugins\` (and remove any older `generator-spigot-1.21.1` zips).
+3. Restart MCreator 2026.2 and create a new **Spigot 1.21.1** plugin workspace.
